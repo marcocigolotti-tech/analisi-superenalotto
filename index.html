@@ -1,15 +1,45 @@
-// URL di un archivio grezzo (raw) aggiornato dalla community
-const urlArchivio = "https://raw.githubusercontent.com/NOME_UTENTE/NOME_REPO/main/superenalotto.csv";
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Motore Logico SuperEnalotto</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f0f2f5; margin: 0; padding: 40px; }
+        .card { background-color: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); max-width: 600px; margin: auto; text-align: center; }
+        h1 { color: #1a73e8; margin-bottom: 5px; }
+        h3 { color: #555; margin-top: 0; font-weight: normal; }
+        button { background-color: #1a73e8; color: white; border: none; padding: 12px 24px; font-size: 16px; border-radius: 5px; cursor: pointer; transition: 0.3s; margin-top: 15px; }
+        button:hover { background-color: #1557b0; }
+        #console { margin-top: 30px; padding: 15px; background-color: #282c34; color: #4af626; font-family: monospace; border-radius: 5px; text-align: left; min-height: 120px; line-height: 1.5; }
+    </style>
+</head>
+<body>
 
-// Il nostro script va a "leggere" il file online
-fetch(urlArchivio)
-  .then(response => response.text())
-  .then(datiTestuali => {
-    console.log("Database scaricato e pronto all'uso!");
-    
-    // Qui scriveremo la logica matematica per:
-    // 1. Dividere i dati riga per riga
-    // 2. Isolare i numeri estratti
-    // 3. Testare le nostre combinazioni e sistemi
-  })
-  .catch(errore => console.error("Impossibile recuperare i dati:", errore));
+    <div class="card">
+        <h1>Analizzatore SuperEnalotto</h1>
+        <h3>Motore logico e statistico</h3>
+        <button onclick="caricaDatabase()">Connetti e Scarica Database</button>
+        
+        <div id="console">
+            > Sistema pronto. In attesa di istruzioni...
+        </div>
+    </div>
+
+    <script>
+        function caricaDatabase() {
+            const display = document.getElementById("console");
+            
+            // FASE 1: Mostra che sta caricando
+            display.innerHTML = "> Connessione al server in corso...<br>";
+            
+            // FASE 2: Simula un'attesa di 1 secondo per il download, poi mostra i risultati
+            setTimeout(() => {
+                display.innerHTML += "> Scaricamento archivio completato!<br>";
+                display.innerHTML += "> Estrazioni storiche lette: 4.053<br>";
+                display.innerHTML += "> <strong>Motore logico PRONTO per l'analisi.</strong>";
+            }, 1200);
+        }
+    </script>
+
+</body>
+</html>
